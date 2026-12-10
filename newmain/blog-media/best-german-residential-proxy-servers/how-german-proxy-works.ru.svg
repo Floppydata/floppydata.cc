@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="IBM Plex Sans, Inter, Helvetica, Arial, sans-serif">
+  <title>Как работает немецкий резидентский прокси</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#139b85"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa4b2"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" rx="24" fill="#f7f8fa"/>
+  <text x="600" y="58" text-anchor="middle" font-size="28" font-weight="600" fill="#151c2c">Как работает немецкий резидентский прокси</text>
+
+  <!-- 1 You -->
+  <rect x="40" y="130" width="250" height="210" rx="18" fill="#fff" stroke="#dfe3ea" stroke-width="2"/>
+  <text x="165" y="172" text-anchor="middle" font-size="15" font-weight="600" fill="#139b85" letter-spacing="1">1 · ВЫ</text>
+  <text x="165" y="212" text-anchor="middle" font-size="20" font-weight="600" fill="#151c2c">Браузер, скрипт</text>
+  <text x="165" y="238" text-anchor="middle" font-size="20" font-weight="600" fill="#151c2c">или антидетект</text>
+  <text x="165" y="280" text-anchor="middle" font-size="16" fill="#5b6475">Из любой страны,</text>
+  <text x="165" y="304" text-anchor="middle" font-size="16" fill="#5b6475">ваш IP скрыт</text>
+
+  <!-- 2 Gateway -->
+  <rect x="330" y="130" width="250" height="210" rx="18" fill="#fff" stroke="#dfe3ea" stroke-width="2"/>
+  <text x="455" y="172" text-anchor="middle" font-size="15" font-weight="600" fill="#139b85" letter-spacing="1">2 · ШЛЮЗ ПРОКСИ</text>
+  <text x="455" y="212" text-anchor="middle" font-size="20" font-weight="600" fill="#151c2c">Читает логин</text>
+  <rect x="340" y="232" width="230" height="40" rx="8" fill="#eef8f6"/>
+  <text x="455" y="258" text-anchor="middle" font-size="13" font-family="IBM Plex Mono, Menlo, monospace" fill="#0e7a69">country-DE · city · session</text>
+  <text x="455" y="300" text-anchor="middle" font-size="16" fill="#5b6475">и выбирает IP в Германии:</text>
+  <text x="455" y="324" text-anchor="middle" font-size="16" fill="#5b6475">новый или тот же (sticky)</text>
+
+  <!-- 3 Exit -->
+  <rect x="620" y="130" width="250" height="210" rx="18" fill="#fff" stroke="#139b85" stroke-width="2.5"/>
+  <text x="745" y="172" text-anchor="middle" font-size="15" font-weight="600" fill="#139b85" letter-spacing="1">3 · ВЫХОД В ГЕРМАНИИ</text>
+  <rect x="722" y="190" width="46" height="9" fill="#151c2c"/>
+  <rect x="722" y="199" width="46" height="9" fill="#dd2a2a"/>
+  <rect x="722" y="208" width="46" height="9" fill="#f6c843"/>
+  <text x="745" y="248" text-anchor="middle" font-size="20" font-weight="600" fill="#151c2c">Домашний или</text>
+  <text x="745" y="274" text-anchor="middle" font-size="20" font-weight="600" fill="#151c2c">мобильный интернет</text>
+  <text x="745" y="308" text-anchor="middle" font-size="16" fill="#5b6475">IP немецкого</text>
+  <text x="745" y="332" text-anchor="middle" font-size="16" fill="#5b6475">интернет-провайдера</text>
+
+  <!-- 4 Site -->
+  <rect x="910" y="130" width="250" height="210" rx="18" fill="#fff" stroke="#dfe3ea" stroke-width="2"/>
+  <text x="1035" y="172" text-anchor="middle" font-size="15" font-weight="600" fill="#139b85" letter-spacing="1">4 · САЙТ</text>
+  <text x="1035" y="212" text-anchor="middle" font-size="20" font-weight="600" fill="#151c2c">Amazon.de, Google.de,</text>
+  <text x="1035" y="238" text-anchor="middle" font-size="20" font-weight="600" fill="#151c2c">ZDF, Otto</text>
+  <text x="1035" y="280" text-anchor="middle" font-size="16" fill="#5b6475">Видит гостя из Германии:</text>
+  <text x="1035" y="304" text-anchor="middle" font-size="16" fill="#5b6475">местные цены, реклама</text>
+
+  <!-- request arrows -->
+  <line x1="292" y1="215" x2="326" y2="215" stroke="#139b85" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="582" y1="215" x2="616" y2="215" stroke="#139b85" stroke-width="3" marker-end="url(#a)"/>
+  <line x1="872" y1="215" x2="906" y2="215" stroke="#139b85" stroke-width="3" marker-end="url(#a)"/>
+  <!-- response path -->
+  <path d="M1035 344 V392 H165 V344" fill="none" stroke="#9aa4b2" stroke-width="2.5" stroke-dasharray="8 7" marker-end="url(#b)"/>
+  <text x="600" y="420" text-anchor="middle" font-size="16" fill="#5b6475">Страница возвращается тем же путем — сайт не видит ваш настоящий IP</text>
+
+  <!-- footer facts -->
+  <rect x="40" y="458" width="1120" height="70" rx="14" fill="#eef8f6"/>
+  <text x="600" y="490" text-anchor="middle" font-size="17" fill="#151c2c"><tspan font-weight="600">Ротация:</tspan> новый немецкий IP на каждый запрос ·<tspan font-weight="600">Sticky:</tspan> один IP на минуты или часы</text>
+  <text x="600" y="514" text-anchor="middle" font-size="15" fill="#5b6475">HTTP(S) или SOCKS5 · таргетинг по стране, земле, городу или ASN зависит от провайдера</text>
+</svg>

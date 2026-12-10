@@ -1,0 +1,42 @@
+const m={accounts:e=>e.experience==="beginner"||e.experience==="intermediate",concurrency:e=>e.experience==="expert",volume:e=>e.useCase==="scraping"||e.experience==="expert",rotation:e=>e.useCase==="scraping"&&(e.experience==="beginner"||e.experience==="intermediate"),rotationFrequency:e=>e.experience==="expert"&&(e.useCase==="scraping"||e.rotation==="yes"),complexity:e=>e.experience==="intermediate"||e.experience==="expert"};function x(e){const t={mobile:0,residential:0,isp:0,rotating:0,datacenter:0,ipv6:0};e.useCase==="scraping"?(t.rotating+=40,t.residential+=30,t.datacenter+=20,t.ipv6+=15,(e.volume==="high"||e.volume==="very-high")&&(t.rotating+=20,t.residential+=10),(e.rotation==="yes"||e.rotationFrequency==="request")&&(t.rotating+=25)):e.useCase==="ads"?(t.mobile+=50,t.residential+=40,t.isp+=20):e.useCase==="social"?(t.mobile+=50,t.residential+=45,t.isp+=25):e.useCase==="marketplace"?(t.residential+=40,t.isp+=40,t.mobile+=30):e.useCase==="adverify"?(t.residential+=45,t.mobile+=35,t.isp+=25):e.useCase==="crypto"?(t.residential+=40,t.isp+=35,t.mobile+=25):e.useCase==="privacy"&&(t.residential+=35,t.isp+=30,t.datacenter+=25),e.platforms&&((e.platforms.includes("meta")||e.platforms.includes("tiktok"))&&(t.mobile+=30,t.residential+=25,t.datacenter-=20,t.ipv6-=20),(e.platforms.includes("google")||e.platforms.includes("linkedin")||e.platforms.includes("marketplaces"))&&(t.mobile+=20,t.residential+=25,t.isp+=15)),e.riskBudget==="safety"?(t.mobile+=30,t.residential+=25,t.datacenter-=15,t.ipv6-=15):e.riskBudget==="budget"&&(t.datacenter+=25,t.ipv6+=20,t.rotating+=15),(e.volume==="high"||e.volume==="very-high")&&(t.rotating+=20,t.datacenter+=15),e.rotation==="yes"||e.rotationFrequency==="request"||e.rotationFrequency==="1-5min"?t.rotating+=25:(e.rotation==="manual"||e.rotationFrequency==="static")&&(t.isp+=20,t.residential+=15);const i=e.accounts||e.concurrency||"1-5";return(i==="50+"||i==="30+")&&(t.rotating+=15,t.datacenter+=10),e.countries==="rotating"?t.rotating+=20:e.countries==="1"&&(t.isp+=15,t.residential+=10),Object.keys(t).forEach(r=>t[r]<0&&(t[r]=0)),t}const s=e=>e.replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]);function k(e){const t=JSON.parse(e.dataset.quiz),i=(n,d={})=>Object.entries(d).reduce((c,[o,p])=>c.split(`{${o}}`).join(p),t.text[n]??n),r={};let b=0;const v=()=>t.questions.filter(n=>!m[n.id]||m[n.id](r));function $(n,d,c){const o=r[n.id],p=n.type==="multi",u=n.options.map(l=>{const a=p?Array.isArray(o)&&o.includes(l.value):o===l.value;return`<button type="button" class="ps__option${a?" is-selected":""}" data-value="${s(l.value)}" ${p?`role="checkbox" aria-checked="${a}"`:`role="radio" aria-checked="${a}"`}>
+                        <span class="ps__option-title">${l.emoji?`<span class="ps__emoji" aria-hidden="true">${l.emoji}</span>`:""}${s(l.label)}${l.badge?`<span class="ps__badge${l.strict?" ps__badge--strict":""}">${s(l.badge)}</span>`:""}</span>
+                        ${l.desc?`<span class="ps__option-desc">${s(l.desc)}</span>`:""}
+                    </button>`}).join(""),f=d===c;return`<div class="ps__card">
+                <div class="ps__progress"><span class="ps__progress-text">${s(i("Question {n} of {total}",{n:String(d),total:String(c)}))}</span>
+                    <span class="ps__bar" aria-hidden="true"><span style="width:${d/c*100}%"></span></span></div>
+                <h2 class="ps__question" tabindex="-1">${s(n.question)}</h2>
+                <p class="ps__subtitle">${s(n.subtitle)}</p>
+                <div class="ps__options" role="${p?"group":"radiogroup"}" aria-label="${s(n.question)}">${u}</div>
+                <div class="ps__nav">
+                    ${b>0?`<button type="button" class="btn btn--secondary btn--small" data-back>${s(i("← Back"))}</button>`:"<span></span>"}
+                    <button type="button" class="btn btn--small" data-next ${o?"":"disabled"}>${s(i(f?"See Results →":"Next →"))}</button>
+                </div>
+            </div>`}function h(){const n=x(r),d=Object.keys(n).map(a=>({key:a,score:n[a],data:t.types[a]})).sort((a,_)=>_.score-a.score).filter(a=>a.score>0).slice(0,3),c=t.contexts[r.useCase]??t.contexts.other,o=(a,_,g=!1)=>`<div class="ps__spec"><span class="ps__spec-label">${s(i(a))}</span><span class="ps__spec-value">${_}%</span><span class="ps__spec-bar${g?" ps__spec-bar--risk":""}" aria-hidden="true"><span style="width:${_}%"></span></span></div>`,p=d.map((a,_)=>`<article class="ps__result${_===0?" is-best":""}">
+                    ${_===0?`<span class="ps__result-badge">${s(i("✨ Best Match"))}</span>`:_===1?`<span class="ps__result-badge ps__result-badge--alt">${s(i("Alternative"))}</span>`:""}
+                    <h3 class="ps__result-title">${s(a.data.name)}</h3>
+                    <p class="ps__result-subtitle">${s(a.data.subtitle)}</p>
+                    <p class="ps__result-text">${s(a.data.description.split("{context}").join(c))}</p>
+                    <ul class="ps__features">${a.data.features.map(g=>`<li>${s(g)}</li>`).join("")}</ul>
+                    <div class="ps__specs">${o("Speed",a.data.speed)}${o("Reliability",a.data.reliability)}${o("Trust Level",a.data.trust)}${o("Detection Risk",a.data.detection,!0)}</div>
+                </article>`).join(""),u=d[0];let f="";u?.key==="rotating"?f=i("Set rotation to per request or every 1-5 minutes. "):r.rotation==="yes"&&(f=i("Enable rotation with 10-30 minute intervals. "));let l=i("1 IP per account");return r.useCase==="scraping"?l=i("1 IP can handle multiple requests"):r.useCase==="marketplace"?l=i("1 IP per store/seller account"):r.useCase==="adverify"&&(l=i("1 IP can handle multiple requests")),`<div class="ps__card ps__card--results">
+                <h2 class="ps__question" tabindex="-1">${s(i("Your Recommended Proxy Setup"))}</h2>
+                <p class="ps__subtitle">${s(i("Based on your answers, here's what will work best for you"))}</p>
+                <div class="ps__results">${p}</div>
+                <div class="ps__next">
+                    <h3 class="ps__next-title">${s(i("🎯 How to Use This in Floppydata"))}</h3>
+                    <ol class="ps__next-steps">
+                        <li>${i("Open Floppydata and go to <strong>Proxies</strong> in the built-in marketplace")}</li>
+                        <li>${i("Select <strong>{type}</strong> and choose your target country/location",{type:s(u?.data.name??"")})}</li>
+                        <li>${i("{rotation}Configure <strong>{ips}</strong> in your profile settings",{rotation:s(f),ips:s(l)})}</li>
+                        <li>${s(i("Create browser profiles and assign proxies – you're ready to go!"))}</li>
+                    </ol>
+                </div>
+                <div class="ps__cta">
+                    <h3 class="ps__cta-title">${s(i("Ready to Get Started with Floppydata?"))}</h3>
+                    <p class="ps__cta-text">${s(i("All recommended proxy types are available directly in Floppydata's built-in marketplace. Manage unlimited anti-detect browser profiles with proxies all in one platform."))}</p>
+                    <div class="ps__cta-actions">
+                        <a class="btn btn--secondary" href="https://app.floppydata.com/account/signup" target="_blank" rel="noopener">${s(i("Start Free Trial →"))}</a>
+                        <button type="button" class="btn btn--secondary ps__restart" data-restart>${s(i("← Retake Quiz"))}</button>
+                    </div>
+                </div>
+            </div>`}function y(n=!1){const d=v();if(b>=d.length)e.innerHTML=h(),e.querySelector("[data-restart]")?.addEventListener("click",()=>{b=0,Object.keys(r).forEach(c=>delete r[c]),y(!0)}),window.fdDecorateAppLink?.(e.querySelector('a[href*="app.floppydata.com"]'));else{const c=d[b];e.innerHTML=$(c,b+1,d.length),e.querySelectorAll(".ps__option").forEach(o=>o.addEventListener("click",()=>{const p=o.dataset.value;if(c.type==="multi"){let u=r[c.id]||[];u=u.includes(p)?u.filter(f=>f!==p):[...u,p],r[c.id]=u.length?u:null}else r[c.id]=p;y(),e.querySelector(`.ps__option[data-value="${CSS.escape(p)}"]`)?.focus()})),e.querySelector("[data-next]")?.addEventListener("click",()=>{b++,y(!0)}),e.querySelector("[data-back]")?.addEventListener("click",()=>{b--,y(!0)})}n&&(e.querySelector(".ps__question")?.focus({preventScroll:!0}),e.getBoundingClientRect().top<0&&e.scrollIntoView({block:"start"}))}y()}document.querySelectorAll("[data-ps]").forEach(k);

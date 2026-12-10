@@ -1,0 +1,1 @@
+for(const e of document.querySelectorAll("[data-ad-copy]")){const t=e.querySelector("[data-label]"),a=t?.textContent??"";e.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(e.dataset.adCopy??"")}catch{return}t&&(t.textContent=e.dataset.done??a),setTimeout(()=>{t&&(t.textContent=a)},1500)})}

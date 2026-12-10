@@ -1,0 +1,2 @@
+document.querySelectorAll("[data-jp-stage]").forEach(e=>{const c=e.querySelector("[data-jp-copy]"),t=e.querySelector("[data-jp-copy-label]"),a=t?.textContent??"Copy",n=c?.dataset.copied??"Copied";c?.addEventListener("click",async()=>{const o=e.querySelector("[data-jp-code]");if(!o)return;const r=Array.from(o.querySelectorAll(".cb-code__text")).map(d=>d.textContent??"").join(`
+`);try{await navigator.clipboard.writeText(r),t&&(t.textContent=n,setTimeout(()=>t.textContent=a,1500))}catch{}})});

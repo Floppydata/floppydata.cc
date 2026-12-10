@@ -1,0 +1,1 @@
+const n=[...document.querySelectorAll(".blog-index__grid > li")],e=document.querySelector(".blog-index__more");let t=12;const o=()=>{n.forEach((r,c)=>r.hidden=c>=t),e&&(e.hidden=n.length<=t)};e?.querySelector("button")?.addEventListener("click",()=>{t+=12,o()});o();
